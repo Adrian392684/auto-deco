@@ -1,4 +1,5 @@
 
+
 name: Build Geode Mod
 
 on:
@@ -6,21 +7,20 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Geode CLI
-        run: |
-          cargo install cargo-geode
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
 
-      - name: Build mod
-        run: |
-          geode build
-
-      - name: Upload mod
+      - name: Upload compiled mod
         uses: actions/upload-artifact@v4
         with:
           name: auto-deco-geode
-          path: build/*.geode
+          path: ${{ steps.build.outputs.build-output }}/*.geode

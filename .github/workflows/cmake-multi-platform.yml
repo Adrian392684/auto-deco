@@ -1,0 +1,23 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Geode SDK
+        uses: geode-sdk/cli@main
+
+      - name: Build
+        run: geode build
+
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-deco-geode
+          path: build/*.geode
